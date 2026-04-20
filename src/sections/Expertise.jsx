@@ -92,7 +92,7 @@ function SkillCard({ skill, index }) {
       style={{
         background: hovered ? `rgba(${skill.color === '#00d4ff' ? '0,212,255' : '255,255,255'},0.04)` : 'rgba(255,255,255,0.02)',
         border: `1px solid ${hovered ? skill.color + '40' : 'rgba(255,255,255,0.06)'}`,
-        padding: '1.75rem',
+        padding: '1.5rem',
         position: 'relative',
         overflow: 'hidden',
         cursor: 'none',
@@ -130,14 +130,14 @@ function SkillCard({ skill, index }) {
       </div>
 
       {/* Icon */}
-      <div style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>{skill.icon}</div>
+      <div style={{ fontSize: '1.6rem', marginBottom: '0.6rem' }}>{skill.icon}</div>
 
       {/* Title */}
       <div style={{
         fontFamily: "'Oxanium', sans-serif",
         fontWeight: 700,
-        fontSize: '1rem',
-        marginBottom: '0.6rem',
+        fontSize: '0.95rem',
+        marginBottom: '0.5rem',
         color: hovered ? '#e2e8f8' : 'rgba(226,232,248,0.8)'
       }}>
         {skill.title}
@@ -146,22 +146,22 @@ function SkillCard({ skill, index }) {
       {/* Desc */}
       <p style={{
         fontFamily: "'Oxanium', sans-serif",
-        fontSize: '0.8rem',
+        fontSize: '0.78rem',
         color: 'rgba(122, 138, 170, 0.8)',
-        lineHeight: 1.7,
-        marginBottom: '1.25rem'
+        lineHeight: 1.65,
+        marginBottom: '1rem'
       }}>
         {skill.desc}
       </p>
 
       {/* Tags */}
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
         {skill.tags.map(tag => (
           <span key={tag} style={{
             fontFamily: "'JetBrains Mono', monospace",
-            fontSize: '0.6rem',
+            fontSize: '0.58rem',
             letterSpacing: '0.06em',
-            padding: '0.2rem 0.6rem',
+            padding: '0.18rem 0.5rem',
             background: `${skill.color}10`,
             border: `1px solid ${skill.color}25`,
             color: skill.color,
@@ -180,7 +180,7 @@ export default function Expertise() {
     <section
       id="expertise"
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)',
+        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 5rem)',
         background: 'rgba(0,0,0,0.3)',
         position: 'relative'
       }}
@@ -188,7 +188,7 @@ export default function Expertise() {
       {/* Top line */}
       <div className="chrome-line" style={{ marginBottom: '0' }} />
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', paddingTop: '3rem' }}>
         <SlideReveal delay={0}>
           <div className="section-eyebrow">
             <span className="label-mono" style={{ color: '#00d4ff', letterSpacing: '0.25em' }}>
@@ -197,7 +197,7 @@ export default function Expertise() {
           </div>
         </SlideReveal>
 
-        <div style={{ marginBottom: '3.5rem' }}>
+        <div style={{ marginBottom: '2.5rem' }}>
           <CinematicTitle
             text="Systems"
             style={{
@@ -240,7 +240,7 @@ export default function Expertise() {
         </motion.div>
       </div>
 
-      <div className="chrome-line" style={{ marginTop: '5rem' }} />
+      <div className="chrome-line" style={{ marginTop: '3rem' }} />
 
       <style>{`
         @keyframes pulse {

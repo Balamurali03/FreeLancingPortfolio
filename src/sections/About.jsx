@@ -13,7 +13,7 @@ export default function About() {
     <section
       id="about"
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)',
+        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 5rem)',
         position: 'relative',
         overflow: 'hidden'
       }}
@@ -27,7 +27,6 @@ export default function About() {
       }} />
 
       <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-        {/* Eyebrow */}
         <SlideReveal delay={0}>
           <div className="section-eyebrow">
             <span className="label-mono" style={{ color: '#00d4ff', letterSpacing: '0.25em' }}>
@@ -39,12 +38,12 @@ export default function About() {
         <div style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 500px), 1fr))',
-          gap: '5rem',
+          gap: '3.5rem',
           alignItems: 'center'
         }}>
           {/* Left: Text */}
           <div>
-            <div style={{ marginBottom: '2rem' }}>
+            <div style={{ marginBottom: '1.5rem' }}>
               <CinematicTitle
                 text="Architect of"
                 style={{
@@ -93,7 +92,7 @@ export default function About() {
             </SlideReveal>
 
             <SlideReveal delay={0.5}>
-              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
+              <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '1.5rem' }}>
                 <a
                   href="https://github.com/Balamurali03"
                   target="_blank"
@@ -120,7 +119,7 @@ export default function About() {
               <div
                 className="glass"
                 style={{
-                  padding: '2.5rem',
+                  padding: '2rem',
                   borderRadius: 0,
                   position: 'relative',
                   overflow: 'hidden'
@@ -137,7 +136,7 @@ export default function About() {
                   width: 72, height: 72,
                   border: '1px solid rgba(0,212,255,0.3)',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
-                  marginBottom: '1.5rem',
+                  marginBottom: '1.25rem',
                   background: 'rgba(0,212,255,0.05)',
                   position: 'relative'
                 }}>
@@ -167,7 +166,7 @@ export default function About() {
                   fontSize: '0.68rem',
                   color: '#7a8aaa',
                   letterSpacing: '0.1em',
-                  marginBottom: '2rem'
+                  marginBottom: '1.5rem'
                 }}>
                   FULL-STACK & BACKEND ENGINEER · BENGALURU, INDIA
                 </div>
@@ -176,14 +175,14 @@ export default function About() {
                 <div style={{
                   height: 1,
                   background: 'rgba(255,255,255,0.06)',
-                  marginBottom: '2rem'
+                  marginBottom: '1.5rem'
                 }} />
 
                 {/* Stats */}
                 <div style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
-                  gap: '1.5rem'
+                  gap: '1.25rem'
                 }}>
                   {STATS.map((stat, i) => (
                     <motion.div
@@ -209,7 +208,7 @@ export default function About() {
                         fontSize: '0.62rem',
                         color: '#3a4460',
                         letterSpacing: '0.08em',
-                        marginTop: '0.25rem'
+                        marginTop: '0.2rem'
                       }}>
                         {stat.label}
                       </div>

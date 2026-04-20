@@ -8,7 +8,7 @@ export default function TechStack() {
     <section
       id="stack"
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)',
+        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 5rem)',
         background: 'rgba(0,0,0,0.25)',
         position: 'relative',
         overflow: 'hidden'
@@ -16,7 +16,7 @@ export default function TechStack() {
     >
       <div className="chrome-line" />
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', paddingTop: '3rem' }}>
         <SlideReveal>
           <div className="section-eyebrow">
             <span className="label-mono" style={{ color: '#00d4ff', letterSpacing: '0.25em' }}>
@@ -50,7 +50,7 @@ export default function TechStack() {
         {/* 3D orbit canvas */}
         <SlideReveal delay={0.3}>
           <div style={{
-            height: 'clamp(400px, 60vh, 600px)',
+            height: 'clamp(380px, 55vh, 560px)',
             position: 'relative',
             border: '1px solid rgba(255,255,255,0.05)',
             background: 'rgba(0,0,0,0.4)'
@@ -88,7 +88,7 @@ export default function TechStack() {
         </SlideReveal>
       </div>
 
-      <div className="chrome-line" style={{ marginTop: '5rem' }} />
+      <div className="chrome-line" style={{ marginTop: '3rem' }} />
     </section>
   )
 }

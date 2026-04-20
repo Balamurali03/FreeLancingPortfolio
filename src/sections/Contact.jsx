@@ -1,15 +1,56 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { CinematicTitle, SlideReveal } from '../components/AnimatedText.jsx'
 
+// EmailJS config — fill in your IDs
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID'   // e.g. 'service_abc123'
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID'  // e.g. 'template_xyz456'
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY'   // e.g. 'user_XXXXXXXXXXXX'
+
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [form, setForm] = useState({ name: '', email: '', type: '', message: '' })
 
-  const handleSubmit = (e) => {
+  // Dynamically load EmailJS SDK
+  useEffect(() => {
+    if (window.emailjs) return
+    const script = document.createElement('script')
+    script.src = 'https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js'
+    script.async = true
+    script.onload = () => window.emailjs.init(EMAILJS_PUBLIC_KEY)
+    document.head.appendChild(script)
+  }, [])
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
-    setSent(true)
-    setTimeout(() => setSent(false), 4000)
+    if (status === 'sending') return
+    setStatus('sending')
+
+    try {
+      // Make sure SDK is ready
+      if (!window.emailjs) throw new Error('EmailJS not loaded')
+
+      await window.emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        {
+          from_name:    form.name,
+          from_email:   form.email,
+          project_type: form.type || 'Not specified',
+          message:      form.message,
+          to_email:     'balamurali.rengan@gmail.com',
+          reply_to:     form.email,
+        }
+      )
+
+      setStatus('sent')
+      setForm({ name: '', email: '', type: '', message: '' })
+      setTimeout(() => setStatus('idle'), 5000)
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setStatus('error')
+      setTimeout(() => setStatus('idle'), 4000)
+    }
   }
 
   const inputStyle = {
@@ -28,11 +69,25 @@ export default function Contact() {
     WebkitAppearance: 'none',
   }
 
+  const btnLabel = {
+    idle:    'Send Inquiry →',
+    sending: 'Sending...',
+    sent:    '✓ Message Sent!',
+    error:   '✕ Failed — Try Again',
+  }
+
+  const btnBg = {
+    idle:    'linear-gradient(135deg, #00d4ff, #40e8ff)',
+    sending: 'linear-gradient(135deg, #0095b3, #00b8cc)',
+    sent:    'linear-gradient(135deg, #00ff9d, #00cc7a)',
+    error:   'linear-gradient(135deg, #ff3d5a, #cc2040)',
+  }
+
   return (
     <section
       id="contact"
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)',
+        padding: 'clamp(3rem, 6vw, 5rem) clamp(1.5rem, 6vw, 5rem)',
         position: 'relative',
         overflow: 'hidden',
         minHeight: '80vh',
@@ -69,7 +124,7 @@ export default function Contact() {
           </div>
         </SlideReveal>
 
-        <div style={{ marginBottom: '4rem' }}>
+        <div style={{ marginBottom: '3rem' }}>
           <CinematicTitle
             text="Let's Build"
             style={{
@@ -337,14 +392,14 @@ export default function Contact() {
                     onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
                   >
                     <option value="" disabled>Select a service...</option>
-                    <option value="backend">Backend API Development</option>
-                    <option value="micro">Microservices Architecture</option>
-                    <option value="fullstack">Full-Stack Web App</option>
-                    <option value="mobile">React Native App</option>
-                    <option value="devops">DevOps & Deployment</option>
-                    <option value="db">Database Architecture</option>
-                    <option value="modern">System Modernization</option>
-                    <option value="other">Other</option>
+                    <option value="Backend API Development">Backend API Development</option>
+                    <option value="Microservices Architecture">Microservices Architecture</option>
+                    <option value="Full-Stack Web App">Full-Stack Web App</option>
+                    <option value="React Native App">React Native App</option>
+                    <option value="DevOps & Deployment">DevOps & Deployment</option>
+                    <option value="Database Architecture">Database Architecture</option>
+                    <option value="System Modernization">System Modernization</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
 
@@ -369,22 +424,47 @@ export default function Contact() {
 
                 <motion.button
                   type="submit"
+                  disabled={status === 'sending'}
                   className="btn-cta"
-                  whileHover={{ scale: 1.01 }}
+                  whileHover={{ scale: status === 'idle' ? 1.01 : 1 }}
                   whileTap={{ scale: 0.98 }}
                   style={{
                     width: '100%',
                     justifyContent: 'center',
-                    background: sent
-                      ? 'linear-gradient(135deg, #00ff9d, #00cc7a)'
-                      : 'linear-gradient(135deg, #00d4ff, #40e8ff)',
+                    background: btnBg[status],
                     clipPath: 'none',
-                    cursor: 'none',
-                    border: 'none'
+                    cursor: status === 'sending' ? 'wait' : 'none',
+                    border: 'none',
+                    opacity: status === 'sending' ? 0.7 : 1,
+                    transition: 'background 0.3s, opacity 0.3s'
                   }}
                 >
-                  {sent ? '✓ Message Sent!' : 'Send Inquiry →'}
+                  {status === 'sending' && (
+                    <span style={{
+                      display: 'inline-block',
+                      width: 14, height: 14,
+                      border: '2px solid rgba(0,0,0,0.3)',
+                      borderTopColor: 'rgba(0,0,0,0.8)',
+                      borderRadius: '50%',
+                      animation: 'spin 0.7s linear infinite',
+                      marginRight: '0.5rem'
+                    }} />
+                  )}
+                  {btnLabel[status]}
                 </motion.button>
+
+                {status === 'error' && (
+                  <div style={{
+                    fontFamily: "'JetBrains Mono', monospace",
+                    fontSize: '0.65rem',
+                    color: '#ff3d5a',
+                    letterSpacing: '0.05em',
+                    textAlign: 'center',
+                    marginTop: '-0.5rem'
+                  }}>
+                    Check your EmailJS credentials in Contact.jsx
+                  </div>
+                )}
               </div>
             </form>
           </SlideReveal>
@@ -395,6 +475,9 @@ export default function Contact() {
         @keyframes pulse {
           0%, 100% { opacity: 1; transform: scale(1); }
           50% { opacity: 0.5; transform: scale(0.85); }
+        }
+        @keyframes spin {
+          to { transform: rotate(360deg); }
         }
         select option { background: #060a10; }
       `}</style>

@@ -24,6 +24,10 @@
   --font-mono: 'JetBrains Mono', monospace;
   --ease-cin:  cubic-bezier(0.16, 1, 0.3, 1);
   --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Global section padding — reduced from original */
+  --section-v: clamp(2.5rem, 5vw, 4rem);
+  --section-h: clamp(1.5rem, 6vw, 5rem);
 }
 
 *, *::before, *::after {
@@ -322,7 +326,7 @@ nav.cinematic-nav.scrolled {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 .section-eyebrow::before {
   content: '';

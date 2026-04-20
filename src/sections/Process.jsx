@@ -15,7 +15,7 @@ export default function Process() {
     <section
       id="process"
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)',
+        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 5rem)',
         position: 'relative',
         overflow: 'hidden'
       }}
@@ -35,7 +35,7 @@ export default function Process() {
           </div>
         </SlideReveal>
 
-        <div style={{ marginBottom: '4rem' }}>
+        <div style={{ marginBottom: '2.5rem' }}>
           <CinematicTitle
             text="Mission"
             style={{
@@ -73,7 +73,7 @@ export default function Process() {
               transition={{ delay: i * 0.1, duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ background: 'rgba(0,212,255,0.04)' }}
               style={{
-                padding: '2rem 1.5rem',
+                padding: '1.75rem 1.5rem',
                 background: 'var(--bg2)',
                 cursor: 'none',
                 position: 'relative'
@@ -87,10 +87,10 @@ export default function Process() {
 
               <div style={{
                 fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: '3rem',
+                fontSize: '2.5rem',
                 color: 'rgba(0,212,255,0.1)',
                 lineHeight: 1,
-                marginBottom: '0.5rem'
+                marginBottom: '0.4rem'
               }}>
                 {step.num}
               </div>
@@ -98,15 +98,15 @@ export default function Process() {
               <div style={{
                 fontFamily: "'Oxanium', sans-serif",
                 fontWeight: 700,
-                fontSize: '1rem',
-                marginBottom: '0.6rem'
+                fontSize: '0.95rem',
+                marginBottom: '0.5rem'
               }}>
                 {step.phase}
               </div>
 
               <div style={{
                 fontFamily: "'Oxanium', sans-serif",
-                fontSize: '0.8rem',
+                fontSize: '0.78rem',
                 color: 'rgba(122,138,170,0.8)',
                 lineHeight: 1.6
               }}>

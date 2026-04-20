@@ -20,14 +20,14 @@ export default function Services() {
     <section
       id="services"
       style={{
-        padding: 'clamp(5rem, 10vw, 8rem) clamp(1.5rem, 6vw, 5rem)',
+        padding: 'clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 6vw, 5rem)',
         background: 'rgba(0,0,0,0.2)',
         position: 'relative'
       }}
     >
       <div className="chrome-line" />
 
-      <div style={{ maxWidth: 1200, margin: '0 auto', paddingTop: '5rem' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', paddingTop: '3rem' }}>
         <SlideReveal>
           <div className="section-eyebrow">
             <span className="label-mono" style={{ color: '#00d4ff', letterSpacing: '0.25em' }}>
@@ -36,7 +36,7 @@ export default function Services() {
           </div>
         </SlideReveal>
 
-        <div style={{ marginBottom: '4rem' }}>
+        <div style={{ marginBottom: '2.5rem' }}>
           <CinematicTitle
             text="What I"
             style={{
@@ -73,7 +73,7 @@ export default function Services() {
                 gridTemplateColumns: '60px 1fr auto',
                 gap: '1.5rem',
                 alignItems: 'center',
-                padding: '1.5rem 0',
+                padding: '1.25rem 0',
                 borderBottom: '1px solid rgba(255,255,255,0.05)',
                 cursor: 'none',
                 transition: 'all 0.3s'
@@ -92,16 +92,16 @@ export default function Services() {
                 <div style={{
                   fontFamily: "'Oxanium', sans-serif",
                   fontWeight: 700,
-                  fontSize: 'clamp(0.95rem, 2vw, 1.15rem)',
+                  fontSize: 'clamp(0.95rem, 2vw, 1.1rem)',
                   color: hovered === i ? '#e2e8f8' : 'rgba(226,232,248,0.75)',
-                  marginBottom: '0.3rem',
+                  marginBottom: '0.2rem',
                   transition: 'color 0.3s'
                 }}>
                   {service.title}
                 </div>
                 <div style={{
                   fontFamily: "'Oxanium', sans-serif",
-                  fontSize: '0.82rem',
+                  fontSize: '0.8rem',
                   color: 'rgba(122, 138, 170, 0.7)',
                   lineHeight: 1.5
                 }}>
@@ -120,7 +120,7 @@ export default function Services() {
         </div>
       </div>
 
-      <div className="chrome-line" style={{ marginTop: '5rem' }} />
+      <div className="chrome-line" style={{ marginTop: '3rem' }} />
     </section>
   )
 }
